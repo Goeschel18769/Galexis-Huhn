@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moorhuhn Webspiel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <main class="app-main">
+        <section class="game-container">
+          <!-- HUD oben rechts: Punkte & Zeit -->
+          <div class="game-hud game-hud-top-right">
+            <div class="hud-group">
+              <img src="assets/ui/score-icon.svg" alt="Punkte" class="hud-icon" />
+              <span class="hud-label">Punkte:</span>
+              <span id="scoreValue" class="hud-value">0</span>
+            </div>
+
+            <div class="hud-group">
+              <img src="assets/ui/timer-icon.svg" alt="Zeit" class="hud-icon" />
+              <span class="hud-label">Zeit:</span>
+              <span id="timeValue" class="hud-value">90</span>
+            </div>
+
+            <div class="hud-group">
+              <span class="hud-label">Best:</span>
+              <span id="highScoreValue" class="hud-value">0</span>
+            </div>
+          </div>
+
+          <!-- Munition unten links -->
+          <div class="game-hud game-hud-bottom-left">
+            <div class="hud-group">
+              <img src="assets/ui/ammo-icon.svg" alt="Munition" class="hud-icon" />
+              <span class="hud-label">Munition:</span>
+              <span id="ammoValue" class="hud-value">0</span>
+            </div>
+          </div>
+
+          <!-- Schwierigkeit wählen (Startscreen) -->
+          <div id="difficultyPanel" class="difficulty-panel">
+            <button class="difficulty-button" data-difficulty="easy">
+              Leicht
+            </button>
+            <button class="difficulty-button" data-difficulty="medium">
+              Mittel
+            </button>
+            <button class="difficulty-button" data-difficulty="hard">
+              Schwierig
+            </button>
+            <button class="difficulty-button" data-difficulty="impossible">
+              Unmöglich
+            </button>
+          </div>
+
+          <!-- Steuerung unten -->
+          <div class="game-controls">
+            <button id="pauseButton" class="control-button" disabled>
+              <img src="assets/ui/pause-button.svg" alt="Pause" class="button-icon" />
+            </button>
+            <button id="restartButton" class="control-button" disabled>
+              <img
+                src="assets/ui/restart-button.svg"
+                alt="Neu starten"
+                class="button-icon"
+              />
+            </button>
+          </div>
+
+          <canvas id="gameCanvas" width="960" height="540">
+            Ihr Browser unterstützt kein Canvas. Bitte verwenden Sie einen
+            modernen Browser.
+          </canvas>
+          <div id="overlayMessage" class="overlay-message hidden"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+  </html>
